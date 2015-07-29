@@ -11,6 +11,7 @@ In your next steps:
 2. Know more about [obtaining scanning results](https://github.com/BlinkOCR/blinkocr-ios/wiki/Obtaining-scanning-results) in general.
 
 3. Jump directly to using different recognizers:
+    - [Using OCR recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-OCR-recognizer) for generic OCR on images.
     
 4. Know more about [customizing Camera UI](https://github.com/BlinkOCR/blinkocr-ios/wiki/Customizing-Camera-UI).
 
