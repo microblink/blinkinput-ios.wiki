@@ -16,24 +16,24 @@ When initializing the scanning settings, you also define **what** you want to sc
 To see this in more detail, here's the example from Getting started guide:
 
 ```objective-c
-// To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
+// To specify we want to perform OCR recognition, initialize the OCR recognizer settings
+PPOcrRecognizerSettings *ocrRecognizerSettings = [[PPOcrRecognizerSettings alloc] init];
 
-// Add MRTD Recognizer setting to a list of used recognizer settings
-[settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
+// We want raw OCR parsing
+[ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:self.rawOcrParserId];
 
-// To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
+// We want to parse prices from raw OCR result as well
+[ocrRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:self.priceParserId];
 
-// Add USDL Recognizer setting to a list of used recognizer settings
-[settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+// Add the recognizer setting to a list of used recognizer
+[settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
 ```
 
-First we initialized `PPMrtdRecognizerSettings` and `PPUsdlRecognizerSettings` settings objects.
+First we initialized `PPOcrRecognizerSettings` settings object.
 
-Different `PPRecognizerSettings` have different customization options. You can use their properties to customize the behaviour to get what you need.
+Then we customized the settings to include both Raw and Price parsing. Different `PPRecognizerSettings` have different customization options. You can use their properties to customize the behaviour to get what you need.
 
-At last, we added both settings to `PPSettings scanSettings` array.  Existence of `PPMrtdRecognizerSettings` in `PPSettings scanSettings` will tell the scanning library it should use `PPMrtdRecognizer` object in the scanning phase. Similarly, existence of `PPUsdlRecognizerSettings` in `PPSettings scanSettings` tells the library to use `PPUsdlRecognizer` object in the scanning phase.
+At last, we added `ocrRecognizerSettings` object to `PPSettings scanSettings` array. Existence of `PPOcrRecognizerSettings` in `PPSettings scanSettings` will tell the scanning library it should use `PPOcrRecognizer` object in the scanning phase.
 
 > For each type of object you want to scan on camera images (e.g. PDF417 barcode, US Drivers license, etc..), you need to instantiate the appropriate `PPRecognizerSettings` object. After initialization and setup, you should add `PPRecognizerSettings` to `PPSettings scanSettings`.
 
@@ -73,14 +73,14 @@ Scanning results are passed to a callback method:
 
 Scanning library can output one or more `PPRecognizerResult` objects, all of which are contained in the `NSArray` results. In this callback you are responsible for handling the results.
 
-`PPRecognizerResult` class hierarchy closely follows `PPRecognizerSettings` hierarchy. This means if you initialized the scanning library with `PPMrtdRecognizerSettings` settings object, you will get `PPMrtdRecognizerResult` result object (note the same name prefix). If you used `PPUsdlRecognizerSettings`, you will get `PPUsdlRecognizerResult`, and so on.
+`PPRecognizerResult` class hierarchy closely follows `PPRecognizerSettings` hierarchy. This means if you initialized the scanning library with `PPOcrRecognizerSettings` settings object, you will get `PPOcrRecognizerResult` result object (note the same name prefix). 
 
 Use the `isKindOfClass:` method to determine the exact type of the results, like in the following example:
 
 ```objective-c
-if ([result isKindOfClass:[PPMrtdRecognizerResult class]]) {
-	PPMrtdRecognizerResult *mrtdRecognizerResult = (PPMrtdRecognizerResult*)result;
-	NSLog(@"Primary ID is: %@", [mrtdRecognizerResult primaryId])
+if ([result isKindOfClass:[PPOcrRecognizerResult class]]) {
+        PPOcrRecognizerResult *ocrRecognizerResult = (PPOcrRecognizerResult*)result;
+        NSLog(@"Raw ocr: %@", [ocrRecognizerResult parsedResultForName:@"Raw OCR"]);
 }
 ```
 When you know the exact type of the result, use it's properties and methods to collect the information you're interested in.
@@ -93,6 +93,4 @@ MicroBlink's scanning library allows many different Recognizers to be used in th
 
 | Guide                                                                         | RecognizerSettings             | RecognizerResult               |
 |:------------------------------------------------------------------------------|:------------------------------:|:-----------------------------:|
-| [**Scanning MRTD documents**](((URL_MRTD_RECOGNIZER)))                        | PPPdf417RecognizerSettings     | PPPdf417RecognizerResult       |
-| [**Scanning and parsing US drivers licenses**](((URL_USDL_RECOGNIZER)))       | PPUsdlRecognizerSettings       | PPUsdlRecognizerResult         |
-| [**Scanning UK driving licenses**](((URL_UKDL_RECOGNIZER)))                   | PPUkdlRecognizerSettings       | PPUkdlRecognizerResult         |
+| [**Performing text recognition (OCR) and parsing**](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-OCR-recognizer)                        | PPOcrRecognizerSettings     | PPOcrRecognizerResult       |

@@ -41,7 +41,7 @@ git clone git@github.com:BlinkOCR/blinkocr-ios.git
 
 - Copy MicroBlink.embeddedframework to your project folder.
 
-- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead "Create folder references" options.
+- In your Xcode project, open the Project navigator. Drag the MicroBlink.embeddedframework to your project, ideally in the Frameworks group, together with other frameworks you're using. When asked, choose "Create groups", instead of the "Create folder references" option.
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/blinkocr/blinkocr-ios/Images/01%20-%20Add%20Framework.jpg)
 
@@ -50,7 +50,7 @@ git clone git@github.com:BlinkOCR/blinkocr-ios.git
 	- AudioToolbox.framework
 	- AVFoundation.framework
 	- CoreMedia.framework
-        - libc++.dylib
+	- libc++.dylib
 	- libiconv.dylib
 	
 ![Adding Apple frameworks to your project](https://raw.githubusercontent.com/wiki/blinkocr/blinkocr-ios/Images/02%20-%20Add%20Libraries.jpg)

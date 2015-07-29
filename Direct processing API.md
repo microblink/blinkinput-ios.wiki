@@ -52,22 +52,22 @@ To initiate the scanning process, first decide where in your app you want to add
     settings.licenseSettings.licenseKey = @"Enter license key here";
 
 
-    /**
+    /** 
      * 3. Set up what is being scanned. See detailed guides for specific use cases.
-     * Here's an example for initializing MRTD and USDL scanning
+     * Here's an example for initializing raw OCR scanning. 
      */
 
-    // To specify we want to perform MRTD (machine readable travel document) recognition, initialize the MRTD recognizer settings
-    PPMrtdRecognizerSettings *mrtdRecognizerSettings = [[PPMrtdRecognizerSettings alloc] init];
+    // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
+    PPOcrRecognizerSettings *ocrRecognizerSettings = [[PPOcrRecognizerSettings alloc] init];
 
-    // Add MRTD Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:mrtdRecognizerSettings];
+    // We want raw OCR parsing
+    [ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw OCR"];
 
-    // To specify we want to perform USDL (US Driver's license) recognition, initialize the USDL recognizer settings
-    PPUsdlRecognizerSettings *usdlRecognizerSettings = [[PPUsdlRecognizerSettings alloc] init];
+    // We want to parse prices from raw OCR result as well
+    [ocrRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:@"Price"];
 
-    // Add USDL Recognizer setting to a list of used recognizer settings
-    [settings.scanSettings addRecognizerSettings:usdlRecognizerSettings];
+    // Add the recognizer setting to a list of used recognizer
+    [settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
 
 
     /** 4. Initialize the Scanning Coordinator object */
