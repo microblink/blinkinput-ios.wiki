@@ -16,7 +16,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '6.0'
-pod 'PPBlinkOCR', '~> 1.0.0'
+pod 'PPBlinkOCR', '~> 1.1.0'
 ```
 
 - Install the dependencies in your project:
@@ -225,6 +225,9 @@ For next steps, you will either want to:
 
 2. Jump directly to using different recognizers:
     - [Using OCR recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-OCR-recognizer) for generic OCR on images.
+    - [Using PDF417 recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
+    - [Using BarDecoder recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
+    - [Using ZXing recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
     
 3. Know more about [customizing Camera UI](https://github.com/BlinkOCR/blinkocr-ios/wiki/Customizing-Camera-UI).
 

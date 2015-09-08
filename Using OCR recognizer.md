@@ -1,5 +1,11 @@
 > OCR recognizer is responsible for generic OCR on images. Generic OCR is achieved though use of OcrParser objects - objects which parse pieces of information from OCR results.
 
+If you completed [Obtaining scanning results](https://github.com/BlinkOCR/blinkocr-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
+
+Here we explain how to use OCR recognizer, it's settings class `PPOcrRecognizerSettings`, and result class `PPOcrRecognizerResult` to obtain raw OCR results, together with parsed OCR results.
+
+Back to ["Getting started" guide](https://github.com/BlinkOCR/blinkocr-ios/wiki/Getting-started).
+
 ### Initializing the scanner for OCR
 
 To initialize OCR scanning use `PPOcrRecognizerSettings` recognizer settings. As always, you need to add `PPOcrRecognizerSettings` object to `settings.scanSettings`.
