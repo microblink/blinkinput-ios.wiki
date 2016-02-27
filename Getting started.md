@@ -15,7 +15,7 @@ The source code of the sample app can be used as the reference during the integr
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
-platform :ios, '6.0'
+platform :ios, '7.0'
 pod 'PPBlinkOCR', '~> 1.1.1'
 ```
 
