@@ -18,22 +18,23 @@ To see this in more detail, here's the example from Getting started guide:
 ```objective-c
 // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
 PPOcrRecognizerSettings *ocrRecognizerSettings = [[PPOcrRecognizerSettings alloc] init];
-
-// We want raw OCR parsing
-[ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:self.rawOcrParserId];
-
-// We want to parse prices from raw OCR result as well
-[ocrRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:self.priceParserId];
-
-// Add the recognizer setting to a list of used recognizer
+   
+PPRawOcrParserFactory *rawParserFactory = [[PPRawOcrParserFactory alloc] init];
+// Denotes if this parser is required to output results.
+rawParserFactory.isRequired = NO;
+   
+// We want extract raw OCR, this outputs all recognized characters on an image
+[ocrRecognizerSettings addOcrParser:rawParserFactory name:self.rawOcrParserId];
+   
+PPPriceOcrParserFactory *priceParserFactory = [[PPPriceOcrParserFactory alloc] init];
+// Denotes if this parser is required to output results.
+priceParserFactory.isRequired = NO;
+   
+// We want to extract price, this outputs all recognized prices/amounts on an image
+[ocrRecognizerSettings addOcrParser:priceParserFactory name:self.priceParserId];
+   
+// Add the recognizer setting to a list of used recognizers
 [settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
-```
-
-First we initialized `PPOcrRecognizerSettings` settings object.
-
-Then we customized the settings to include both Raw and Price parsing. Different `PPRecognizerSettings` have different customization options. You can use their properties to customize the behaviour to get what you need.
-
-At last, we added `ocrRecognizerSettings` object to `PPSettings scanSettings` array. Existence of `PPOcrRecognizerSettings` in `PPSettings scanSettings` will tell the scanning library it should use `PPOcrRecognizer` object in the scanning phase.
 
 > For each type of object you want to scan on camera images (e.g. PDF417 barcode, US Drivers license, etc..), you need to instantiate the appropriate `PPRecognizerSettings` object. After initialization and setup, you should add `PPRecognizerSettings` to `PPSettings scanSettings`.
 

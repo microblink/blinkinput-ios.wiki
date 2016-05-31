@@ -26,6 +26,7 @@ To initiate the scanning process, first decide where in your app you want to add
 /**
  * Method allocates and initializes the Scanning coordinator object.
  * Coordinator is initialized with settings for scanning
+ * Modify this method to include only those recognizer settings you need. This will give you optimal performance
  *
  *  @param error Error object, if scanning isn't supported
  *
@@ -35,7 +36,7 @@ To initiate the scanning process, first decide where in your app you want to add
 
     /** 0. Check if scanning is supported */
 
-    if ([PPCoordinator isScanningUnsupported:error]) {
+    if ([PPCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         return nil;
     }
 
@@ -49,31 +50,30 @@ To initiate the scanning process, first decide where in your app you want to add
     /** 2. Setup the license key */
 
     // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"Enter license key here";
-
-
-    /** 
-     * 3. Set up what is being scanned. See detailed guides for specific use cases.
-     * Here's an example for initializing raw OCR scanning. 
+    settings.licenseSettings.licenseKey = @"WEFJLHGH-N3XXMX5P-D27T2R7H-LQRMXLLX-5NXQEQ5I-763Q2DXQ-ZYDVQKYW-E7VXMPWA";
+    
+    
+    /**
+     * 3. Set up what is being scanned. See detailed guides for specific use cases in our Getting Started guide on GitHub.
      */
-
+    
     // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
     PPOcrRecognizerSettings *ocrRecognizerSettings = [[PPOcrRecognizerSettings alloc] init];
-
-    // We want raw OCR parsing
-    [ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:@"Raw OCR"];
-
-    // We want to parse prices from raw OCR result as well
-    [ocrRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:@"Price"];
-
-    // Add the recognizer setting to a list of used recognizer
+    
+    // We want extract raw OCR, this outputs all recognized characters on an image
+    [ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:self.rawOcrParserId];
+    
+    // We want to extract price, this outputs all recognized prices/amounts on an image
+    [ocrRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:self.priceParserId];
+    
+    // Add the recognizer setting to a list of used recognizers
     [settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
-
-
+    
+    
     /** 4. Initialize the Scanning Coordinator object */
-
+    
     PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
-
+    
     return coordinator;
 }
 
