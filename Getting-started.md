@@ -125,7 +125,7 @@ Also, for initialization purposes, the ViewController which initiates the scan c
      */
     
     // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
-    PPOcrRecognizerSettings *ocrRecognizerSettings = [[PPOcrRecognizerSettings alloc] init];
+    PPBlinkOcrRecognizerSettings *ocrRecognizerSettings = [[PPBlinkOcrRecognizerSettings alloc] init];
     
     // We want extract raw OCR, this outputs all recognized characters on an image
     [ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:self.rawOcrParserId];
@@ -209,7 +209,7 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
         if ([result isKindOfClass:[PPOcrRecognizerResult class]]) {
             /** Characters were detected */
             
-            PPOcrRecognizerResult* ocrRecognizerResult = (PPOcrRecognizerResult*)result;
+            PPBlinkOcrRecognizerSettings* ocrRecognizerResult = (PPBlinkOcrRecognizerSettings*)result;
             
             NSLog(@"OCR results are:");
             
