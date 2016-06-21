@@ -114,7 +114,7 @@ PPCameraOverlayViewController gets notified by CameraViewController on various s
 	didFinishRecognitionWithResult:(id)result;
 	```
 
-8. Camera view controller ended the recognition cycle with a list of results. The scanning results can be considered as valid, meaning it can be presented to the user for inspection. Also, note that the actual result will be passed to your `PPScanDelegate` object.
+8. Camera view controller ended the recognition cycle with a list of results. The scanning results can be considered as valid, meaning it can be presented to the user for inspection. Also, note that the actual result will be passed to your `PPScanningDelegate` object.
 
 	```objective-c
 	- (void)cameraViewController:(id<PPScanningViewController>)cameraViewController
@@ -206,7 +206,7 @@ In general, there are two options for handling orientation changes.
 
 	Camera View Controller can rotate if pushed on a rotatable UINavigationController, presented in UIPageViewController, or presented modally in PageSheet or FormSheet presentation styles.
 
-	In this case, overlay should not rotate independently of Camera View Controller. Disable overlay autorotation by initializing `PPCoordinator` object with the following setting:
+	In this case, overlay should not rotate independently of Camera View Controller. Disable overlay autorotation by initializing `PPCameraCoordinator` object with the following setting:
 
 	```objective-c
 	[coordinatorSettings setValue:@(NO) forKey:kPPOverlayShouldAutorotate];

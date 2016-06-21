@@ -17,23 +17,21 @@ To see this in more detail, here's the example from Getting started guide:
 
 ```objective-c
 // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
-PPOcrRecognizerSettings *ocrRecognizerSettings = [[PPOcrRecognizerSettings alloc] init];
+PPBlinkOcrRecognizerSettings *ocrRecognizerSettings = [[PPBlinkOcrRecognizerSettings alloc] init];
    
-PPRawOcrParserFactory *rawParserFactory = [[PPRawOcrParserFactory alloc] init];
-// Denotes if this parser is required to output results.
-rawParserFactory.isRequired = NO;
    
-// We want extract raw OCR, this outputs all recognized characters on an image
-[ocrRecognizerSettings addOcrParser:rawParserFactory name:self.rawOcrParserId];
+// We want raw OCR parsing
+[ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:self.rawOcrParserId];
    
-PPPriceOcrParserFactory *priceParserFactory = [[PPPriceOcrParserFactory alloc] init];
-// Denotes if this parser is required to output results.
-priceParserFactory.isRequired = NO;
+PPPriceOcrParserFactory *priceParser = [[PPPriceOcrParserFactory alloc] init];
    
-// We want to extract price, this outputs all recognized prices/amounts on an image
-[ocrRecognizerSettings addOcrParser:priceParserFactory name:self.priceParserId];
+// Price doesn't need to be present for output to be valid
+priceParser.isRequired = NO;
    
-// Add the recognizer setting to a list of used recognizers
+// We want to parse prices from raw OCR result as well
+[ocrRecognizerSettings addOcrParser:priceParser name:self.priceParserId];
+   
+// Add the recognizer setting to a list of used recognizer
 [settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
 
 > For each type of object you want to scan on camera images (e.g. PDF417 barcode, US Drivers license, etc..), you need to instantiate the appropriate `PPRecognizerSettings` object. After initialization and setup, you should add `PPRecognizerSettings` to `PPSettings scanSettings`.
@@ -56,7 +54,7 @@ All options for presenting the Scanning view controller are possible. What matte
 Scanning view controller is created using factory method:
 
 ```objective-c
-UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
+UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self coordinator:coordinator error:nil];
 ```
 
 Delegate object set in this call needs to define callback methods which will be notified with different scanning events.
@@ -68,19 +66,19 @@ Delegate object passed to cameraViewControllerWithDelegate: method will be calle
 Scanning results are passed to a callback method:
 
 ```objective-c
-- (void)scanningViewController:(UIViewController<PPScanningViewController>*)scanningViewController
-              didOutputResults:(NSArray*)results; 
+- (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
+              didOutputResults:(NSArray<PPRecognizerResult *> *)results; 
 ```
 
 Scanning library can output one or more `PPRecognizerResult` objects, all of which are contained in the `NSArray` results. In this callback you are responsible for handling the results.
 
-`PPRecognizerResult` class hierarchy closely follows `PPRecognizerSettings` hierarchy. This means if you initialized the scanning library with `PPOcrRecognizerSettings` settings object, you will get `PPOcrRecognizerResult` result object (note the same name prefix). 
+`PPRecognizerResult` class hierarchy closely follows `PPRecognizerSettings` hierarchy. This means if you initialized the scanning library with `PPBlinkOcrRecognizerSettings` settings object, you will get `PPBlinkOcrRecognizerResult` result object (note the same name prefix). 
 
 Use the `isKindOfClass:` method to determine the exact type of the results, like in the following example:
 
 ```objective-c
-if ([result isKindOfClass:[PPOcrRecognizerResult class]]) {
-        PPOcrRecognizerResult *ocrRecognizerResult = (PPOcrRecognizerResult*)result;
+if ([result isKindOfClass:[PPBlinkOcrRecognizerResult class]]) {
+        PPBlinkOcrRecognizerResult *ocrRecognizerResult = (PPBlinkOcrRecognizerResult *)result;
         NSLog(@"Raw ocr: %@", [ocrRecognizerResult parsedResultForName:@"Raw OCR"]);
 }
 ```

@@ -40,7 +40,7 @@ Below is the sample source code which collects results of PDF417 barcode scannin
 
 ```objective-c
 - (void)scanningViewController:(UIViewController<PPScanningViewController> *)scanningViewController
-              didOutputResults:(NSArray *)results {
+              didOutputResults:(NSArray<PPRecognizerResult *> *)results {
 
     // Here you process scanning results. Scanning results are given in the array of PPRecognizerResult objects.
 

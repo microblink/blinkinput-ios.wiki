@@ -2,7 +2,7 @@
 
 If you completed [Obtaining scanning results](https://github.com/BlinkOCR/blinkocr-ios/wiki/Obtaining-scanning-results) guide, you learned that in order to use a specific recognizer, you need to specify Recognizer Settings object in the initialization stage, and collect Recognizer Result object in the success callback.
 
-Here we explain how to use OCR recognizer, it's settings class `PPOcrRecognizerSettings`, and result class `PPOcrRecognizerResult` to obtain raw OCR results, together with parsed OCR results.
+Here we explain how to use OCR recognizer, it's settings class `PPBlinkOcrRecognizerSettings`, and result class `PPBlinkOcrRecognizerResult` to obtain raw OCR results, together with parsed OCR results.
 
 Back to ["Getting started" guide](https://github.com/BlinkOCR/blinkocr-ios/wiki/Getting-started).
 

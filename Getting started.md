@@ -93,63 +93,68 @@ Also, for initialization purposes, the ViewController which initiates the scan c
 /**
  * Method allocates and initializes the Scanning coordinator object.
  * Coordinator is initialized with settings for scanning
- * Modify this method to include only those recognizer settings you need. This will give you optimal performance
  *
  *  @param error Error object, if scanning isn't supported
  *
  *  @return initialized coordinator
  */
-- (PPCoordinator *)coordinatorWithError:(NSError**)error {
-
+- (PPCameraCoordinator *)coordinatorWithError:(NSError**)error {
+    
     /** 0. Check if scanning is supported */
-
-    if ([PPCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
+    
+    if ([PPCameraCoordinator isScanningUnsupportedForCameraType:PPCameraTypeBack error:error]) {
         return nil;
     }
-
-
+    
+    
     /** 1. Initialize the Scanning settings */
-
+    
     // Initialize the scanner settings object. This initialize settings with all default values.
     PPSettings *settings = [[PPSettings alloc] init];
-
-
+    
+    
     /** 2. Setup the license key */
-
+    
     // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"WEFJLHGH-N3XXMX5P-D27T2R7H-LQRMXLLX-5NXQEQ5I-763Q2DXQ-ZYDVQKYW-E7VXMPWA";
+    settings.licenseSettings.licenseKey = @"63JIRS5G-IOVFQK2X-5RWHGZHD-X52SPF5A-6M3ZZNAG-EO4V2VWM-ZOWXO23D-EK3RJLLV";
     
     
     /**
-     * 3. Set up what is being scanned. See detailed guides for specific use cases in our Getting Started guide on GitHub.
+     * 3. Set up what is being scanned. See detailed guides for specific use cases.
+     * Here's an example for initializing raw OCR scanning.
      */
     
     // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
     PPBlinkOcrRecognizerSettings *ocrRecognizerSettings = [[PPBlinkOcrRecognizerSettings alloc] init];
     
-    // We want extract raw OCR, this outputs all recognized characters on an image
+    
+    // We want raw OCR parsing
     [ocrRecognizerSettings addOcrParser:[[PPRawOcrParserFactory alloc] init] name:self.rawOcrParserId];
     
-    // We want to extract price, this outputs all recognized prices/amounts on an image
-    [ocrRecognizerSettings addOcrParser:[[PPPriceOcrParserFactory alloc] init] name:self.priceParserId];
+    PPPriceOcrParserFactory *priceParser = [[PPPriceOcrParserFactory alloc] init];
     
-    // Add the recognizer setting to a list of used recognizers
+    // Price doesn't need to be present for output to be valid
+    priceParser.isRequired = NO;
+    
+    // We want to parse prices from raw OCR result as well
+    [ocrRecognizerSettings addOcrParser:priceParser name:self.priceParserId];
+    
+    // Add the recognizer setting to a list of used recognizer
     [settings.scanSettings addRecognizerSettings:ocrRecognizerSettings];
     
     
     /** 4. Initialize the Scanning Coordinator object */
-    
-    PPCoordinator *coordinator = [[PPCoordinator alloc] initWithSettings:settings];
+    PPCameraCoordinator *coordinator = [[PPCameraCoordinator alloc] initWithSettings:settings delegate:nil];
     
     return coordinator;
 }
 
 - (IBAction)didTapScan:(id)sender {
-
+    
     /** Instantiate the scanning coordinator */
     NSError *error;
-    PPCoordinator *coordinator = [self coordinatorWithError:&error];
-
+    PPCameraCoordinator *coordinator = [self coordinatorWithError:&error];
+    
     /** If scanning isn't supported, present an error */
     if (coordinator == nil) {
         NSString *messageString = [error localizedDescription];
@@ -158,14 +163,14 @@ Also, for initialization purposes, the ViewController which initiates the scan c
                                    delegate:nil
                           cancelButtonTitle:@"OK"
                           otherButtonTitles:nil, nil] show];
-
+        
         return;
     }
-
-    /** Create new scanning view controller */
-    UIViewController<PPScanningViewController>* scanningViewController = [coordinator cameraViewControllerWithDelegate:self];
     
-    /** Present the scanning view controller. You can use other presentation methods as well (instead of presentViewController) */
+    /** Allocate and present the scanning view controller */
+    UIViewController<PPScanningViewController>* scanningViewController = [PPViewControllerFactory cameraViewControllerWithDelegate:self coordinator:coordinator error:nil];
+    
+    /** You can use other presentation methods as well */
     [self presentViewController:scanningViewController animated:YES completion:nil];
 }
 ```
