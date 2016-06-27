@@ -15,6 +15,8 @@ In your next steps:
     - [Using PDF417 recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
     - [Using ZXing recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
+	- [Using Detector Recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
+	- [Using Templating API](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Templating-API) for scanning custom documents.
     
 4. Know more about [customizing Camera UI](https://github.com/BlinkOCR/blinkocr-ios/wiki/Customizing-Camera-UI).
 

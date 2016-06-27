@@ -34,8 +34,9 @@ open <YourProjectName>.xcworkspace
 ```
    
 #### Integration without CocoaPods
+- If you wish to use version v1.2.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
 
-- [Download](https://github.com/BlinkOCR/blinkocr-ios/archive/master.zip) BlinkOCR SDK to your filesystem, or clone this git repository. Do that by running:
+- [Download](https://github.com/BlinkOCR/blinkocr-ios/releases) latest release or clone this git repository. To clone, run the following shell command:
 
 ```shell
 git clone git@github.com:BlinkOCR/blinkocr-ios.git
@@ -246,6 +247,8 @@ For next steps, you will either want to:
     - [Using PDF417 recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
     - [Using ZXing recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
+	- [Using Detector Recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
+	- [Using Templating API](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Templating-API) for scanning custom documents.
     
 3. Know more about [customizing Camera UI](https://github.com/BlinkOCR/blinkocr-ios/wiki/Customizing-Camera-UI).
 
