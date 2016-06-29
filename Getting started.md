@@ -12,13 +12,15 @@ The source code of the sample app can be used as the reference during the integr
 
 - If you wish to use version v1.2.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
 
+- **Be sure to restart your console after installing Git LFS**
+
 - Project dependencies to be managed by CocoaPods are specified in a file called `Podfile`. Create this file in the same directory as your Xcode project (`.xcodeproj`) file.
 
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkID', :git => 'https://github.com/blinkocr/blinkocr-ios', :branch => 'master'
+pod 'PPBlinkOCR', '~> 2.1.0'
 ```
 
 - Install the dependencies in your project:
@@ -35,6 +37,8 @@ open <YourProjectName>.xcworkspace
    
 #### Integration without CocoaPods
 - If you wish to use version v1.2.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+
+- **Be sure to restart your console after installing Git LFS**
 
 - [Download](https://github.com/BlinkOCR/blinkocr-ios/releases) latest release or clone this git repository. To clone, run the following shell command:
 
@@ -74,7 +78,7 @@ To initiate the scanning process, first decide where in your app you want to add
 Also, for initialization purposes, the ViewController which initiates the scan can have two private properties which hold the ID of the Raw and Price parsers, so we know how to obtain Raw OCR and price result.
 
 ```objective-c
-@interface ViewController () <PPScanDelegate>
+@interface ViewController () <PPScanningDelegate>
 
 @property (nonatomic, strong) NSString* rawOcrParserId;
 
@@ -174,6 +178,8 @@ Also, for initialization purposes, the ViewController which initiates the scan c
     /** You can use other presentation methods as well */
     [self presentViewController:scanningViewController animated:YES completion:nil];
 }
+
+@end
 ```
 	
 ### 4. Registering for scanning events
@@ -215,7 +221,7 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
         if ([result isKindOfClass:[PPOcrRecognizerResult class]]) {
             /** Characters were detected */
             
-            PPBlinkOcrRecognizerSettings* ocrRecognizerResult = (PPBlinkOcrRecognizerSettings*)result;
+            PPBlinkOcrRecognizerResult* ocrRecognizerResult = (PPBlinkOcrRecognizerResult*)result;
             
             NSLog(@"OCR results are:");
             
