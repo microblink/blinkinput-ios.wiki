@@ -10,7 +10,11 @@ The source code of the sample app can be used as the reference during the integr
 
 #### Using CocoaPods
 
-- If you wish to use version v1.2.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+- If you wish to use version v1.2.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
+```shell
+brew install git-lfs
+git lfs install
+```
 
 - **Be sure to restart your console after installing Git LFS**
 
@@ -20,7 +24,7 @@ The source code of the sample app can be used as the reference during the integr
 
 ```ruby
 platform :ios, '7.0'
-pod 'PPBlinkOCR', '~> 2.1.0'
+pod 'PPBlinkOCR', '~> 2.1.1'
 ```
 
 - Install the dependencies in your project:
@@ -36,7 +40,11 @@ open <YourProjectName>.xcworkspace
 ```
    
 #### Integration without CocoaPods
-- If you wish to use version v1.2.0 or above, you need to install Git Large File storage as described here: https://git-lfs.github.com
+- If you wish to use version v1.2.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
+```shell
+brew install git-lfs
+git lfs install
+```
 
 - **Be sure to restart your console after installing Git LFS**
 
