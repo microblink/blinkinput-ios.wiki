@@ -10,7 +10,8 @@ The source code of the sample app can be used as the reference during the integr
 
 #### Using CocoaPods
 
-- If you wish to use version v1.2.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
+- If you wish to use version v1.2.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these commands:
+
 ```shell
 brew install git-lfs
 git lfs install
