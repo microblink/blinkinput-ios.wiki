@@ -11,7 +11,7 @@ It's responsibility is to provide meaningful and useful interface for the user t
 Typical actions which need to be allowed to the user are:
 
 - intuitive and meaniningful way to guide the user through scanning process. This is usually done by presenting a "viewfinder" in which the user need to place the scanned object
-- a way to cancel the scanining, typically with a "cancel" or "back" button
+- a way to cancel the scanning, typically with a "cancel" or "back" button
 - a way to power on and off the light (i.e. "torch") button
  
 BlinkOCR SDK always provides it's own default implementation of the Overlay View Controller for every specific use. Your implementation should closely mimic the default implementation as it's the result of thorough testing with end users. Also, it closely matches the underlying scanning technology. 
@@ -85,12 +85,17 @@ PPCameraOverlayViewController gets notified by CameraViewController on various s
 			  didPublishProgress:(float)progress;
 	```
 
-4. Camera view reports the status of the object detection. Scanning status contain information about whether the scan was successful, whether the user holds the device too far from the object, whether the angles was too high, or the object isn't seen on the camera in it's entirety. If the object was found, the corner points of the object are returned.
+4. Camera view reports the status of the object detection. Scanning status contain information 
+ about whether the scan was successful, whether the user holds the device too far from 
+ the object, whether the angles was too high, or the object isn't seen on the camera in 
+ it's entirety. If the object was found, the corner points of the object are returned.
+ 
+ Coordinate system of points returned corresponds to overlay view (meaning, [0,0] is the 
+ origin of the overlay view, [width, height] is the size of overlay view)
 
 	```objective-c
-	- (void)cameraViewController:(id<PPScanningViewController>)cameraViewController
-				 didFindLocation:(NSArray*)cornerPoints
-					  withStatus:(PPDetectionStatus)status;
+	- (void)cameraViewController:(UIViewController<PPScanningViewController> *)cameraViewController
+	didFinishDetectionWithResult:(PPDetectorResult *)result;
 	```
 					  
 5. Camera view reports obtained OCR result. Besides the OCR result itself, we get the ID of the result so we can distinguish consecutive results of the same area on the image
@@ -206,10 +211,21 @@ In general, there are two options for handling orientation changes.
 
 	Camera View Controller can rotate if pushed on a rotatable UINavigationController, presented in UIPageViewController, or presented modally in PageSheet or FormSheet presentation styles.
 
-	In this case, overlay should not rotate independently of Camera View Controller. Disable overlay autorotation by initializing `PPCameraCoordinator` object with the following setting:
+	In this case, overlay should not rotate independently of Camera View Controller. Disable overlay autorotation by initializing `PPSettings` object with the following setting:
 
 	```objective-c
-	[coordinatorSettings setValue:@(NO) forKey:kPPOverlayShouldAutorotate];
+	settings.uiSettings.autorotateOverlay = NO;
+	```
+	
+	Also, you should provide the orientation mask which defines supported orientations by the Camera View Controller. You do that by using the following methods:
+	
+	```objective-c
+	// After you initialize the Camera View Controlller..
+    UIViewController<PPScanningViewController>* scanningViewController =  ...
+
+    // Configure it for autorotation
+    scanningViewController.autorotate = YES;
+    scanningViewController.supportedOrientations = UIInterfaceOrientationMaskAll;
 	```
 
 ## Steps for providing custom Camera Overlay View

@@ -10,8 +10,7 @@ The source code of the sample app can be used as the reference during the integr
 
 #### Using CocoaPods
 
-- If you wish to use version v1.2.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these commands:
-
+- If you wish to use version v1.2.0 or above, you need to install [Git Large File Storage](https://git-lfs.github.com) by running these comamnds:
 ```shell
 brew install git-lfs
 git lfs install
@@ -24,8 +23,8 @@ git lfs install
 - Copy and paste the following lines into the TextEdit window:  
 
 ```ruby
-platform :ios, '7.0'
-pod 'PPBlinkOCR', '~> 2.2.0'
+platform :ios, '9.0'
+pod 'PPBlinkOCR', '~> 2.3.0'
 ```
 
 - Install the dependencies in your project:
@@ -68,14 +67,19 @@ git clone git@github.com:BlinkOCR/blinkocr-ios.git
 
 ![Adding MicroBlink.embeddedframework to your project](https://raw.githubusercontent.com/wiki/blinkocr/blinkocr-ios/Images/01%20-%20Add%20Framework.jpg)
 
+- Since Microblink.framework is a dynamic framework, you also need to add it to embedded binaries section in General settings of your target.
+
+![Adding MicroBlink.framework to embedded binaries](https://raw.githubusercontent.com/wiki/blinkocr/blinkocr-ios/Images/03%20-%20Embed%20Binaries.png)
+
 - Include the additional frameworks and libraries into your project in the "Linked frameworks and libraries" section of your target settings. 
 
     - Accelerate.framework
-	- AudioToolbox.framework
-	- AVFoundation.framework
-	- CoreMedia.framework
-	- libc++.tbd
-	- libiconv.tbd
+    - AudioToolbox.framework
+    - AVFoundation.framework
+    - CoreMedia.framework
+    - libc++.tbd
+    - libiconv.tbd
+    - libz.tbd
 	
 ![Adding Apple frameworks to your project](https://raw.githubusercontent.com/wiki/blinkocr/blinkocr-ios/Images/02%20-%20Add%20Libraries.jpg)
 	
@@ -137,7 +141,7 @@ Also, for initialization purposes, the ViewController which initiates the scan c
     /** 2. Setup the license key */
     
     // Visit www.microblink.com to get the license key for your app
-    settings.licenseSettings.licenseKey = @"63JIRS5G-IOVFQK2X-5RWHGZHD-X52SPF5A-6M3ZZNAG-EO4V2VWM-ZOWXO23D-EK3RJLLV";
+    settings.licenseSettings.licenseKey = "<licenseKey>";
     
     
     /**
@@ -146,7 +150,7 @@ Also, for initialization purposes, the ViewController which initiates the scan c
      */
     
     // To specify we want to perform OCR recognition, initialize the OCR recognizer settings
-    PPBlinkOcrRecognizerSettings *ocrRecognizerSettings = [[PPBlinkOcrRecognizerSettings alloc] init];
+    PPBlinkInputRecognizerSettings *ocrRecognizerSettings = [[PPBlinkInputRecognizerSettings alloc] init];
     
     
     // We want raw OCR parsing
@@ -237,7 +241,7 @@ In the previous step, you instantiated `PPScanningViewController` object with a 
         if ([result isKindOfClass:[PPOcrRecognizerResult class]]) {
             /** Characters were detected */
             
-            PPBlinkOcrRecognizerResult* ocrRecognizerResult = (PPBlinkOcrRecognizerResult*)result;
+            PPBlinkInputRecognizerResult* ocrRecognizerResult = (PPBlinkInputRecognizerResult*)result;
             
             NSLog(@"OCR results are:");
             
@@ -269,8 +273,9 @@ For next steps, you will either want to:
     - [Using PDF417 recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-PDF417-recognizer) for scanning PDF417 barcodes
     - [Using BarDecoder recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-BarDecoder-recognizer) for Code 39 and Code 128 1D barcodes
     - [Using ZXing recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-ZXing-recognizer) for all other 1D and 2D barcode types
-	- [Using Detector Recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
-	- [Using Templating API](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Templating-API) for scanning custom documents.
+    - [Using Detector Recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Detector-recognizer) for detecting documents based on their edges or for detecting documents with Machine readable zone
+    - [Using OCR recognizer](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Barcode-recognizer) for generic OCR on images.
+    - [Using Templating API](https://github.com/BlinkOCR/blinkocr-ios/wiki/Using-Templating-API) for scanning custom documents.
     
 3. Know more about [customizing Camera UI](https://github.com/BlinkOCR/blinkocr-ios/wiki/Customizing-Camera-UI).
 

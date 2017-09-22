@@ -78,8 +78,8 @@ Available `PPOcrParserFactory` subclasses are listed in the following table.
 | `PPDateOcrParserFactory`                 |  Date                                 | 13.14.2015                     |
 | `PPEmailOcrParserFactory`                |  Email                                | john.smith@mailservice.com     |
 | `PPRegexOcrParserFactory`                |  User defined format                  | User defined format            |
-
-
+| `PPTopUpOcrParserFactory`                |  TopUp code                           | \*123\*12345678912345#         |
+| `PPVinOcrParserFactory`                  |  Vin number                           | 1ABCD36EF7G1234567	            |
 
 ### OCR Parser groups
 
